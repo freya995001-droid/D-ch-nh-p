@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Lora", "Times New Roman", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f7f8fa;
+    color: #111827;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f7f8fa;
+    color: #111827;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+.book-prose {
+  font-family: var(--font-serif);
+}
+
+.book-paragraph {
+  text-align: justify;
+  text-indent: 2em;
+  hyphens: auto;
+}
+
+.book-figure {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.book-heading {
+  break-after: avoid;
+  page-break-after: avoid;
+  text-wrap: balance;
+}
+
+/* =========================================================
+   A4 Print / Export PDF Styles (@media print)
+   ========================================================= */
+@page {
+  size: A4 portrait;
+  margin: 20mm 18mm 20mm 18mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-root {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  .printable-book {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: "Times New Roman", "Lora", Georgia, serif !important;
+    font-size: 12.5pt !important;
+    line-height: 1.65 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .printable-book .book-heading {
+    color: #000000 !important;
+    font-size: 15pt !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    margin-top: 18pt !important;
+    margin-bottom: 12pt !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .printable-book .book-paragraph {
+    color: #000000 !important;
+    text-align: justify !important;
+    text-indent: 1.8em !important;
+    margin-top: 0 !important;
+    margin-bottom: 8pt !important;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .printable-book .book-figure {
+    display: block !important;
+    text-align: center !important;
+    margin: 14pt auto !important;
+    padding: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .printable-book .book-figure img {
+    display: block !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+    max-height: 215mm !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  .printable-book .book-figure figcaption {
+    display: none !important;
+  }
+}

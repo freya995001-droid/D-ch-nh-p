@@ -1,0 +1,6 @@
+{
+  "name": "Tool Dịch Truyện AI (PDF & Word)",
+  "description": "Ứng dụng dịch tiểu thuyết, light novel và tiên hiệp từ Tiếng Anh hoặc Tiếng Trung sang Tiếng Việt, giữ nguyên 100% vị trí ảnh minh họa và xuất file Word, PDF chuẩn sách in.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
